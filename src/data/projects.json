@@ -1,0 +1,54 @@
+[
+  {
+    "repo": "SafeSphereAI-Showcase",
+    "name": "SafeSphere AI",
+    "category": "AI & IoT",
+    "status": "Academic prototype",
+    "description": "A context-aware personal safety assistance system combining intelligent risk prediction, emergency assistance, mobile technology and IoT. Individual final-year academic prototype with further product development planned.",
+    "technologies": ["Flutter", "Dart", "Python", "FastAPI", "React", "Firebase", "ESP32"],
+    "url": "https://github.com/PuvaneswaranShangethana/SafeSphereAI-Showcase",
+    "accent": "violet",
+    "icon": "shield",
+    "featured": true,
+    "source_pushed_at": ""
+  },
+  {
+    "repo": "VoyantraAI-Showcase",
+    "name": "VoyantraAI",
+    "category": "Generative AI",
+    "status": "Independent development",
+    "description": "An AI-powered Sri Lanka travel and tourism platform with conversational assistance. Developed initially as an academic project and now being independently refined toward a potential public launch.",
+    "technologies": ["React", "Python", "FastAPI", "MySQL", "Gemini AI", "Firebase"],
+    "url": "https://github.com/PuvaneswaranShangethana/VoyantraAI-Showcase",
+    "accent": "cyan",
+    "icon": "globe",
+    "featured": true,
+    "source_pushed_at": ""
+  },
+  {
+    "repo": "YathraDepotX",
+    "name": "YathraDepotX",
+    "category": "Full-stack",
+    "status": "Academic project",
+    "description": "A database-driven smart public transport depot management system. I developed the functional software system as part of a group academic assignment, including interfaces, APIs, integration and testing.",
+    "technologies": ["React", "JavaScript", "Node.js", "Express", "MySQL", "Bootstrap"],
+    "url": "https://github.com/PuvaneswaranShangethana/YathraDepotX",
+    "accent": "blue",
+    "icon": "bus",
+    "featured": true,
+    "source_pushed_at": ""
+  },
+  {
+    "repo": "SmartMedPharmacy",
+    "name": "SmartMedPharmacy",
+    "category": "Desktop",
+    "status": "Academic project",
+    "description": "A database-driven pharmacy management desktop application supporting administrator and customer workflows, medicine search, orders and CRUD functionality.",
+    "technologies": ["C#", ".NET", "Windows Forms", "SQL Server", "ADO.NET"],
+    "url": "https://github.com/PuvaneswaranShangethana/SmartMedPharmacy",
+    "accent": "mint",
+    "icon": "medical",
+    "featured": true,
+    "source_pushed_at": ""
+  }
+]
