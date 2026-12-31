@@ -1,64 +1,89 @@
-# Shangethana AI Portfolio
+# Shangethana Puvaneswaran — Developer Portfolio
 
-Career-focused portfolio of Shangethana Puvaneswaran, built from the original React + Vite portfolio. The new cinematic interface uses original profile assets, layered glass panels, CSS 3D perspective/orbits, pointer-reactive motion and accessible reduced-motion alternatives.
+**Building beyond boundaries.**
+
+A personal portfolio showcasing my software engineering projects, AI-powered applications, full-stack development skills, education and professional profile.
+
+[Live portfolio](https://shangethana-portfolio.vercel.app) · [GitHub](https://github.com/PuvaneswaranShangethana)
+
+## Features
+
+- Cinematic, responsive glassmorphism interface with interactive 3D-style visuals
+- Light and dark themes
+- Searchable, filterable project showcase
+- Technology stack, education and professional information
+- CV viewing and professional contact links
+- Reduced-motion alternatives
+
+## Technology stack
+
+- **Frontend:** React, JavaScript and CSS
+- **Build tooling:** Vite, npm and ESLint
+- **Hosting:** Vercel
+- **Version control:** Git and GitHub
 
 ## Run locally
 
-Use Node.js 24 (the supplied lockfile currently uses Vite 8).
+Use Node.js 24, matching the environment used to build this project.
 
 ```bash
 npm ci
 npm run dev
-npm run lint
-npm run build
-python -m unittest discover -s scripts -v
 ```
 
-The website displays only the approved project data in `public/data/projects.json`. Project filter and search are client-side. The public UI does not read unapproved or private repositories.
+Open the local URL printed in the terminal, normally `http://localhost:5173/`.
 
-## Deploy to your existing GitHub repository
+To check and preview a production build:
 
-1. Keep your original repository and `.git` directory. Back up your existing working copy or create a new branch. Copy the contents of this updated source into `shangethana-brand-portfolio` including the hidden `.github` folder. Remove old unused source components if desired; don't overwrite `.git` or commit `node_modules`, `.env` or private files.
-2. Verify the portfolio contact email and the four project descriptions before committing. The existing portfolio email is retained as the default. If necessary, set the GitHub repository variable `VITE_CONTACT_EMAIL` to the correct professional email.
-3. Commit and push the updated project to `main`. The deploy workflow is included.
-4. In the GitHub repository, go to **Settings → Pages → Build and deployment → Source → GitHub Actions**. Run **Publish approved portfolio** from the Actions tab if it didn't run automatically.
-5. Wait for **deploy** to succeed. Use the URL displayed in Settings → Pages or the deploy job. The expected project-page URL is `https://puvaneswaranshangethana.github.io/shangethana-brand-portfolio/`, but GitHub must confirm the actual URL.
-6. Use the confirmed URL for LinkedIn, GitHub and your CV.
+```bash
+npm run lint
+npm run build
+npm run preview
+```
 
-## Configure AI and approval workflow
+## Deployment
 
-In the portfolio repository settings:
+The production portfolio is hosted on Vercel:
 
-- **Actions → General → Workflow permissions:** allow GitHub Actions to create pull requests. The workflow uses a repository-scoped GITHUB_TOKEN and never approves or merges its own PR.
-- **Secrets and variables → Actions → New repository secret:** create `GEMINI_API_KEY` (your real Google Gemini API key). Do not add it to VITE variables, source files or the website.
-- **Variables → New repository variable:** set `GEMINI_MODEL` to a Gemini model ID available to your account, and enter the confirmed public deployment URL in `PORTFOLIO_URL`.
-- Consider protecting main against unreviewed changes and restricting write permissions to yourself. The approval rule assumes you control main and never configure auto-merge for portfolio review PRs.
+**https://shangethana-portfolio.vercel.app**
 
-The model is optional: without the two Gemini settings, the system still proposes metadata-based updates and prepares a conventional LinkedIn draft. AI content requires your manual verification. No LLM accesses private repository contents, source code, README contents, API keys or internal documents.
+The Vercel project is connected to the GitHub repository's `main` branch. After reviewing changes, commit and push them to `main` to trigger a production deployment. Check the Vercel dashboard for successful deployment.
 
-### Daily usage
+- Build command: `npm run build`
+- Output directory: `dist`
 
-1. Develop and test your project on GitHub.
-2. Keep confidential code in a private repo. Create a separate public showcase when appropriate.
-3. When you decide a new public project is ready for a portfolio review, add the repository topic `portfolio-ready`. The GitHub poll runs approximately every six hours (schedules can be delayed). You may run **Detect projects and request portfolio approval** manually.
-4. The workflow creates a pull request with proposed `public/data/projects.json` changes. Open **Pull requests → Files changed**. You may edit the proposed content; merge to approve the project update, or close to reject this specific detected revision. The workflow waits for one request at a time so it does not overwrite changes. A new revision can trigger a new request. Initial existing curated projects may prompt a first metadata review.
-5. A user-approved merge to main runs the Pages deployment. Until that succeeds the previous website remains the current deployment.
-6. After successful deployment of a newly approved revision, the workflow generates a LinkedIn draft artifact from approved public details. Open the completed run, download **linkedin-drafts-review-before-posting**, review the text, and manually post it on LinkedIn.
-7. You may also manually run **Prepare LinkedIn draft for an approved project** after confirming the site is live. Enter the exact approved repository name. It rejects unapproved projects.
+GitHub Pages is not required for the production site.
 
-### Limits and security
+## Updating portfolio content
 
-- This uses GitHub's authenticated pull request interface as the private-in-control approval mechanism, not a separate web admin dashboard. The repository and PR text are public, so only approved-to-disclose public metadata belongs there. The PR draft is not the deployed portfolio.
-- No automated publication to LinkedIn is configured. LinkedIn API posting requires authenticated access and permission; this version deliberately requires your manual final publication.
-- The scan considers only owner-owned, public, non-forked, non-archived repositories (excluding the portfolio and profile README). Newly eligible projects require the explicit readiness topic. Existing approved projects may generate further review proposals on changes. If you make a previously approved repo private, remove the project's existing public entry manually and deploy the correction; the scan does not silently remove already-approved content.
-- The code uses a bounded Gemini request over public metadata and approved portfolio text, not a trained model. It is a deterministic workflow with optional LLM drafting, not an autonomous multi-agent system. No guarantee of model accuracy or deployment/service availability is made.
-- Project artworks are conceptual visual illustrations, not actual application screenshots. Replace with your approved screenshots or logos when available.
-- Add your confirmed, public-safe CV PDF as public/resume.pdf and set the repository variable VITE_RESUME_URL to ./resume.pdf (or a trusted public CV URL). Add additional relevant verified credentials later. No personal phone number or unverified certificate is published here.
+Update the approved project data in `public/data/projects.json` if present. If the application also uses `src/data/projects.json` as its bundled fallback, keep the two project lists consistent. Review project titles, descriptions, technologies, screenshots and links before publishing.
 
-## Project data
+Use the existing CV filename in `public/` and ensure the View CV button links to that exact file. Publish only a CV appropriate for public access.
 
-Edit the approved JSON via a pull request to change titles, descriptions, status, technologies and repository links. Existing project card icons / accent colors are selected from the site design. New fields can be added in the app later.
+## Project approval and automation
+
+An earlier version of the project included GitHub Actions for detecting public repositories, proposing portfolio updates through pull requests, and preparing LinkedIn announcement drafts. This automation needs to be verified against the current repository and adapted to the Vercel deployment before it is relied upon.
+
+The intended workflow is:
+
+1. Develop and test a project.
+2. Mark an approved public repository with the `portfolio-ready` topic.
+3. Review the proposed project metadata and answer any questions needed to confirm the portfolio entry.
+4. Approve the changes through a pull request.
+5. Verify that Vercel successfully deploys the approved changes.
+6. Review the project's LinkedIn announcement draft and publish it manually.
+
+Optional Gemini-assisted drafting must use a GitHub Actions repository secret for `GEMINI_API_KEY` and a supported `GEMINI_MODEL` repository variable. The public portfolio URL is `https://shangethana-portfolio.vercel.app`.
+
+The portfolio does not publish LinkedIn posts automatically. Any AI-generated content must be reviewed before publication.
+
+## Security and privacy
+
+- Keep private repository content, API keys, passwords and credentials out of public project data.
+- Never commit `.env` files, service account keys, `node_modules/` or generated build output.
+- Vite variables beginning with `VITE_` are public client-side configuration, not secret storage.
+- Use approved project images and descriptions, and review the public CV for sensitive information.
 
 ## Ownership
 
-Copyright © 2026 Shangethana Puvaneswaran. All rights reserved in original portfolio content. Third-party packages retain their own licences.
+Copyright © 2026–2027 Shangethana Puvaneswaran. All rights reserved in original portfolio content. Third-party packages retain their own licences.
