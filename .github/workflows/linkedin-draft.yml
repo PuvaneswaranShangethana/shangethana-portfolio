@@ -1,0 +1,57 @@
+name: Prepare LinkedIn draft after Vercel deployment
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/data/projects.json'
+      - 'src/data/projects.json'
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: Exact approved public project repository name
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-linkedin-draft
+  cancel-in-progress: true
+
+jobs:
+  draft:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate project data
+        run: python scripts/portfolio_workflow.py check
+      - name: Verify live Vercel data and prepare LinkedIn draft
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BEFORE: ${{ github.event.before }}
+          SELECTED_REPO: ${{ inputs.repo }}
+          PORTFOLIO_URL: ${{ vars.PORTFOLIO_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        shell: bash
+        run: |
+          URL="${PORTFOLIO_URL:-https://shangethana-portfolio.vercel.app}"
+          if [ -n "$SELECTED_REPO" ]; then
+            python scripts/portfolio_workflow.py linkedin --repo "$SELECTED_REPO" --portfolio-url "$URL" --wait-seconds 600
+          else
+            python scripts/portfolio_workflow.py linkedin --before "$BEFORE" --portfolio-url "$URL" --wait-seconds 600
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linkedin-drafts-review-before-posting
+          path: linkedin-drafts/
+          if-no-files-found: ignore
+          retention-days: 14

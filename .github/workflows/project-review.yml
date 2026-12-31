@@ -1,0 +1,32 @@
+name: Detect projects and request portfolio approval
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: portfolio-project-review
+  cancel-in-progress: false
+
+jobs:
+  request-review:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify portfolio data and tests
+        run: |
+          python -m unittest discover -s scripts -v
+          python scripts/portfolio_workflow.py check
+      - name: Scan public ready projects and open one approval PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/portfolio_workflow.py scan
